@@ -44,26 +44,60 @@ public class BinarySearchTree<T extends Comparable<T>> {
     }
 
 
-    public Node delete(Integer value) {
+    public void delete(Integer value) {
         // kick off method
-
-        // within the recursive method
-        // find the location of the node that contains that value
-        // is it the root? then reset the root
-        // is it a leaf node? then just delete
-        // does it only have one child? then reassign the parent pointer to the child
-        // doe it have two children? then go left and then all the way right,
-        // (smallest value in the largest subtree)
-        // then replace the deleted node with that node you just found
-        return null;
+        this.root = delete(this.root, value);
     }
 
     // recursive
-    private Node delete() {
-        return null;
+    private Node delete(Node current, Integer value) {
+        // find the location of the node that contains that value
+        if (current == null) {
+            return null;
+        }
+        if (value == current.value){
+            // Node to be deleted found!
+
+            // If the node is a leaf node then we just delete it
+            if (current.left == null && current.right == null) {
+                return null;
+            }
+            // If the Node has one child we return the non-null child
+            if (current.right == null) {
+                return current.left;
+            }
+            if (current.left == null) {
+                return current.right;
+            }
+
+            // If the node has two children
+            // We first find the smallest node of the current(to be deleted)'s right subtree
+            Integer smallestValue = findSmallestNode(current.right);
+            // We set that to the current value
+            current.value = smallestValue;
+            // And then we delete it from the right subtree
+            current.right = delete(current.right, smallestValue);
+            return current;
+
+
+        }
+        // searches for if the value is less than current value and recursively runs delete to the left
+        if (value < current.value) {
+            current.left = delete(current.left, value);
+            return current;
+        }
+        // otherwise searches (if greater) than current value and recursively runs delete to the right
+        current.right = delete(current.right, value);
+
+        return current;
     }
 
-
+    private Integer findSmallestNode(Node root) {
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root.value;
+    }
 
 
     // kickoff for contains

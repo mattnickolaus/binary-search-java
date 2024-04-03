@@ -35,6 +35,87 @@ public class BinarySearchTreeTests {
         tree.insert(50); // !!Not finished this just adds without error
     }
 
+    @Test
+    public void testDeleteWithNoChildren() {
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(101);
+        tree.insert(141);
+
+        // Proving the state of the tree
+        assertEquals("100 50 150 101 141 ", tree.preorderTraversal());
+
+        // Node with no children
+        tree.delete(50);
+        assertNull(tree.root.left);
+        assertEquals("100 150 101 141 ", tree.preorderTraversal());
+        assertFalse(tree.contains(50));
+    }
+
+    @Test
+    public void testDeleteWithOneChild() {
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(101);
+        tree.insert(141);
+
+        // Proving the state of the tree
+        assertEquals("100 50 150 101 141 ", tree.preorderTraversal());
+
+        // Node with One child
+        tree.delete(101);
+        assertFalse(tree.contains(101));
+        assertEquals("100 50 150 141 ", tree.preorderTraversal());
+        assertEquals(141, tree.root.right.left.value);
+    }
+
+    @Test
+    public void testDeleteWithTwoChildren() {
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(102);
+        tree.insert(101);
+        tree.insert(141);
+
+        // Proving the state of the tree
+        assertEquals("100 50 150 102 101 141 ", tree.preorderTraversal());
+
+        // Node with 2 children
+        tree.delete(102);
+        assertFalse(tree.contains(102));
+        assertEquals("100 50 150 141 101 ", tree.preorderTraversal());
+        assertEquals(141, tree.root.right.left.value);
+    }
+
+    @Test
+    public void testDeleteRoot() {
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(101);
+        tree.insert(141);
+
+        // Proving the state of the tree
+        assertEquals("100 50 150 101 141 ", tree.preorderTraversal());
+
+        // Delete root node
+        tree.delete(100);
+        assertFalse(tree.contains(100));
+        assertEquals("101 50 150 141 ", tree.preorderTraversal());
+        assertEquals(101, tree.root.value);
+    }
+
 
     @Test
     public void testPreorderTraversal() {
