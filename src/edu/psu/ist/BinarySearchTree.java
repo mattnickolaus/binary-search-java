@@ -1,5 +1,6 @@
 package edu.psu.ist;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class BinarySearchTree<T extends Comparable<T>> {
@@ -99,6 +100,26 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return root.value;
     }
 
+    // !!! Not finished
+//    public ArrayList<Node> partition(Integer value){
+//        return this.partition(this.root, value);
+//    }
+//
+//    private ArrayList<Node> partition(Node current, Integer value){
+//        ArrayList<Node> partitionList = new ArrayList<>();
+//        Integer valueCompare = value;
+//
+//        if (!contains(value)) {
+//            return null;
+//        }
+//        if (current != null) {
+//            partitionList.add(current);
+//
+//            if ()
+//        }
+//
+//
+//    }
 
     // kickoff for contains
     public boolean contains(Integer value) {
