@@ -18,6 +18,9 @@ public class BinarySearchTree<T extends Comparable<T>> {
      * @return the inserted node
      */
     public void insert (Integer value) {
+        if (contains(value)){
+            throw new IllegalArgumentException("Node Value already exists");
+        }
         this.root = this.insert(this.root, value);
     }
 
@@ -47,6 +50,9 @@ public class BinarySearchTree<T extends Comparable<T>> {
 
     public void delete(Integer value) {
         // kick off method
+        if(!contains(value)){
+            throw new IllegalArgumentException("Node Value does not exist in tree");
+        }
         this.root = delete(this.root, value);
     }
 
@@ -100,26 +106,34 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return root.value;
     }
 
-    // !!! Not finished
-//    public ArrayList<Node> partition(Integer value){
-//        return this.partition(this.root, value);
-//    }
-//
-//    private ArrayList<Node> partition(Node current, Integer value){
-//        ArrayList<Node> partitionList = new ArrayList<>();
-//        Integer valueCompare = value;
-//
-//        if (!contains(value)) {
-//            return null;
-//        }
-//        if (current != null) {
-//            partitionList.add(current);
-//
-//            if ()
-//        }
-//
-//
-//    }
+
+    public ArrayList<Node> partition(Integer value) {
+        ArrayList<Node> partitionList = new ArrayList<>();
+        return this.partition(this.root, value, partitionList);
+    }
+
+    private ArrayList<Node> partition(Node current, Integer value, ArrayList<Node> partition) {
+        if (current != null) {
+            if (current.value >= value){
+                partition.add(current);
+            }
+            partition(current.right, value, partition);
+            partition(current.left, value, partition);
+
+        }
+        return partition;
+    }
+
+    //Testing Arraylist
+    public ArrayList<Integer> getValuesFromPartition (ArrayList<Node> partition) {
+        ArrayList<Integer> intValues = new ArrayList<>();
+        for (Node nodes : partition) {
+            intValues.add(nodes.value);
+        }
+        return intValues;
+    }
+
+
 
     // kickoff for contains
     public boolean contains(Integer value) {

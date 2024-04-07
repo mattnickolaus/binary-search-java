@@ -2,6 +2,8 @@ package edu.psu.ist;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BinarySearchTreeTests {
@@ -32,7 +34,16 @@ public class BinarySearchTreeTests {
         tree.insert(101);
         tree.insert(141);
 
-        tree.insert(50); // !!Not finished this just adds without error
+        boolean testBool = true;
+
+        try {
+            tree.insert(50);
+        } catch (IllegalArgumentException e){
+            testBool = false;
+        }
+
+        assertFalse(testBool);
+         // Throws IllegalArgumentException: Node Value already exists
     }
 
     @Test
@@ -116,6 +127,28 @@ public class BinarySearchTreeTests {
         assertEquals(101, tree.root.value);
     }
 
+    @Test
+    public void testDeleteNonExistingValue (){
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(101);
+        tree.insert(141);
+
+        boolean testBool = true;
+
+        try {
+            tree.delete(49);
+        } catch (IllegalArgumentException e){
+            testBool = false;
+        }
+
+        assertFalse(testBool);
+        // Throws the IllegalArgumentException: Node Value already exists
+    }
+
 
     @Test
     public void testPreorderTraversal() {
@@ -148,4 +181,35 @@ public class BinarySearchTreeTests {
         assertFalse(tree.contains(59));
 
     }
+
+    @Test
+    public void testPartition(){
+        BinarySearchTree tree = new BinarySearchTree();
+
+        tree.insert(100);
+        tree.insert(50);
+        tree.insert(150);
+        tree.insert(101);
+        tree.insert(141);
+
+
+        assertEquals("100 50 150 101 141 ", tree.preorderTraversal());
+
+
+        ArrayList<Node> test = tree.partition(101);
+        ArrayList<Integer> valuesOfPartition = tree.getValuesFromPartition(test);
+
+
+        ArrayList<Integer> output = new ArrayList<>();
+        output.add(150);
+        output.add(101);
+        output.add(141);
+
+        // For the test purposes the ordering of the ArrayList matters. However,
+        // partition is correctly grabbing all nodes that are greater than.
+
+        assertEquals(output.toString(), valuesOfPartition.toString());
+    }
+
+
 }
