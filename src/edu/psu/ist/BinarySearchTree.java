@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class BinarySearchTree<T extends Comparable<T>> {
-    protected Node root;
+    protected Node<T> root;
 
     public BinarySearchTree() {
         this.root = null;
@@ -15,9 +15,10 @@ public class BinarySearchTree<T extends Comparable<T>> {
     /**
      * Inserts into the BST (kickoff method)
      * @param value the data to insert
-     * @return the inserted node
+     * Additionally throws IllegalArgumentException if the node already exists
+     * Then inserts node
      */
-    public void insert (Integer value) {
+    public void insert (T value) {
         if (contains(value)){
             throw new IllegalArgumentException("Node Value already exists");
         }
@@ -30,16 +31,16 @@ public class BinarySearchTree<T extends Comparable<T>> {
      * @param value the data to insert
      * @return the inserted node
      */
-    private Node insert(Node current, Integer value) {
+    private Node<T> insert(Node<T> current, T value) {
 
         // if the current is null, just set the root to the new node
         if (current == null) {
             return new Node(value);
         }
         // compare the data to the current node to see which way to traverse
-        if (value < current.value) {
+        if (value.compareTo(current.value) < 0) { //value < current.value
             current.left = this.insert(current.left, value);
-        } else if (value > current.value) {
+        } else if (value.compareTo(current.value) > 0) { // value > current.value
             current.right = this.insert(current.right, value);
         }
         // if the value is already there, just return the existing node
@@ -47,8 +48,13 @@ public class BinarySearchTree<T extends Comparable<T>> {
 
     }
 
-
-    public void delete(Integer value) {
+    /**
+     * Deletes node based off value from BST (kickoff method)
+     * @param value is the value from the node we want to delete
+     * Additionally throws IllegalArgumentException if the node does not exist
+     * if not it deletes the node
+     */
+    public void delete(T value) {
         // kick off method
         if(!contains(value)){
             throw new IllegalArgumentException("Node Value does not exist in tree");
@@ -56,8 +62,15 @@ public class BinarySearchTree<T extends Comparable<T>> {
         this.root = delete(this.root, value);
     }
 
+    /**
+     * Deletes node (recursive method)
+     * @param current current is the node the method is currently valuating (always starts at root)
+     * @param value is the value from the node we want to delete
+     * @return the deleted node or the reset node value
+     */
+
     // recursive
-    private Node delete(Node current, Integer value) {
+    private Node<T> delete(Node<T> current, T value) {
         // find the location of the node that contains that value
         if (current == null) {
             return null;
@@ -79,7 +92,7 @@ public class BinarySearchTree<T extends Comparable<T>> {
 
             // If the node has two children
             // We first find the smallest node of the current(to be deleted)'s right subtree
-            Integer smallestValue = findSmallestNode(current.right);
+            T smallestValue = findSmallestNode(current.right);
             // We set that to the current value
             current.value = smallestValue;
             // And then we delete it from the right subtree
@@ -89,7 +102,7 @@ public class BinarySearchTree<T extends Comparable<T>> {
 
         }
         // searches for if the value is less than current value and recursively runs delete to the left
-        if (value < current.value) {
+        if (value.compareTo(current.value) < 0) { //value < current.value
             current.left = delete(current.left, value);
             return current;
         }
@@ -99,22 +112,41 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return current;
     }
 
-    private Integer findSmallestNode(Node root) {
-        while (root.left != null) {
-            root = root.left;
+
+    /**
+     *  findSmallestNode is a method that returns the value of the smallest node
+     * @param current is the current node being evaluated
+     * @return value of the smallest node
+     */
+    private T findSmallestNode(Node<T> current) {
+        while (current.left != null) {
+            current = current.left;
         }
-        return root.value;
+        return current.value;
     }
 
 
-    public ArrayList<Node> partition(Integer value) {
-        ArrayList<Node> partitionList = new ArrayList<>();
+    /**
+     * Separates the BST into an ArrayList of Nodes that are greater than or equal in value (kickoff)
+     * @param value of type T that we want to find all nodes >=
+     * @return an ArrayList of Nodes of type T
+     */
+    public ArrayList<Node<T>> partition(T value) {
+        ArrayList<Node<T>> partitionList = new ArrayList<>();
         return this.partition(this.root, value, partitionList);
     }
 
-    private ArrayList<Node> partition(Node current, Integer value, ArrayList<Node> partition) {
+
+    /**
+     * Partitions Nodes (recursive)
+     * @param current node being evaluated (starts at root)
+     * @param value of type T that has the value we want to compare to >=
+     * @param partition an ArrayList of Nodes that we want to store all nodes that meet conditions
+     * @return an ArrayList of Nodes of Type T
+     */
+    private ArrayList<Node<T>> partition(Node<T> current, T value, ArrayList<Node<T>> partition) {
         if (current != null) {
-            if (current.value >= value){
+            if (current.value.compareTo(value) >= 0){ //current.value >= value
                 partition.add(current);
             }
             partition(current.right, value, partition);
@@ -124,23 +156,38 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return partition;
     }
 
+
+    /**
+     * For testing purposes - Deconstructs ArrayList of Nodes into an ArrayList of values of type T
+     * @param partition an ArrayList of Nodes of Type T
+     * @return an ArrayList of value of type T
+     */
     //Testing Arraylist
-    public ArrayList<Integer> getValuesFromPartition (ArrayList<Node> partition) {
-        ArrayList<Integer> intValues = new ArrayList<>();
-        for (Node nodes : partition) {
+    public ArrayList<T> getValuesFromPartition (ArrayList<Node<T>> partition) {
+        ArrayList<T> intValues = new ArrayList<>();
+        for (Node<T> nodes : partition) {
             intValues.add(nodes.value);
         }
         return intValues;
     }
 
 
-
-    // kickoff for contains
-    public boolean contains(Integer value) {
+    /**
+     * Contains is a method tests if a node exists in the BST (based on it value)(kickoff)
+     * @param value of type T which we will be trying to find in the BST
+     * @return a boolean value of true or false if the value exists in BST
+     */
+    public boolean contains(T value) {
         return contains(this.root, value);
     }
 
-    private boolean contains(Node current, Integer value) {
+    /**
+     * Contains (recursive)
+     * @param current node that is currently being evaluated (starts at root)
+     * @param value of type T which we will be trying to find in the BST
+     * @return a boolean value of true or false if the value exists in BST
+     */
+    private boolean contains(Node<T> current, T value) {
         // return false if you hit a null
         if (current == null){
             return false;
@@ -150,7 +197,7 @@ public class BinarySearchTree<T extends Comparable<T>> {
             return true;
         }
         // if the value is less than the current value it recursively calls contains on the left subtree
-        if (value < current.value) {
+        if (value.compareTo(current.value) < 0) { // value < current.value
             return contains(current.left, value);
         } else { // otherwise it calls contains recursively on the right subtree
             return contains(current.right, value);
@@ -158,11 +205,20 @@ public class BinarySearchTree<T extends Comparable<T>> {
     }
 
 
-
+    /**
+     * Travels through the BST in Preorder Traversal steps and prints the values of the tree (kickoff)
+     * @return a String that contains the values.toString from nodes in the BST
+     */
     public String preorderTraversal() {
         return this.preorderTraversal(this.root);
     }
-    private String  preorderTraversal(Node current) {
+
+    /**
+     * preorderTraversal (recursive)
+     * @param current the node of type T that we extract the value from and put into a stringBuilder
+     * @return the String that contains values from our BST
+     */
+    private String  preorderTraversal(Node<T> current) {
         StringBuilder stringBuilder = new StringBuilder();
 
         // check if there is anything to add to the string (if current is null)

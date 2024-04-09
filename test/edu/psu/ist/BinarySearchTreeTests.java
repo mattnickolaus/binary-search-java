@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class BinarySearchTreeTests {
+public class BinarySearchTreeTests<T extends Comparable<T>> {
 
     @Test
     public void testInsert() {
@@ -196,8 +196,8 @@ public class BinarySearchTreeTests {
         assertEquals("100 50 150 101 141 ", tree.preorderTraversal());
 
 
-        ArrayList<Node> test = tree.partition(101);
-        ArrayList<Integer> valuesOfPartition = tree.getValuesFromPartition(test);
+        ArrayList<T> test = tree.partition(101);
+        ArrayList<T> valuesOfPartition = tree.getValuesFromPartition(test);
 
 
         ArrayList<Integer> output = new ArrayList<>();
